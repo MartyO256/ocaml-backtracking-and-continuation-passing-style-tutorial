@@ -1,0 +1,18 @@
+(lang dune 3.8)
+
+(name implementation)
+
+(generate_opam_files true)
+
+(authors "Marc-Antoine Ouimet")
+
+(maintainers "Marc-Antoine Ouimet")
+
+(package
+ (name implementation)
+ (synopsis "A tutorial on backtracking search")
+ (description
+  "A tutorial on implementing a backtracking search algorithm on binary trees using continuation-passing style.")
+ (depends ocaml dune)
+ (allow_empty)
+ (tags (tutorial)))

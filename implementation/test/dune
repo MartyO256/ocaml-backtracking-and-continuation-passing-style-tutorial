@@ -1,0 +1,6 @@
+(library
+ (name implementation_test)
+ (inline_tests)
+ (libraries implementation)
+ (preprocess
+  (pps ppx_inline_test)))
