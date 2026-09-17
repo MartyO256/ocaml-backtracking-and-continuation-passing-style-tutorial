@@ -12,37 +12,45 @@ import {
   createRef,
   easeOutBack,
   easeOutCubic,
+  easeInOutSine,
   sequence,
   waitFor,
+  slideTransition,
+  Direction,
 } from "@canvas-commons/core";
 import { TreeNode } from "../components/tree-node";
 
 const colors = {
   panel: "#0c0e1a80",
   accent: "#6c9aea",
-  highlight: "#FF9800",
+  success: "#4CAF50",
+  failure: "#F44336",
   text: "#F3F4F6",
-  mutedText: "#F3F4F6",
   stroke: "#305698",
+  background: "#1E293B",
 };
 
 export default makeScene2D(function* (view) {
   const panelRef = createRef<Rect>();
   const textRef = createRef<Txt>();
   const problemHeader = createRef<Txt>();
-  const treeHeaderRef = createRef<Txt>();
 
   const treeContainer = createRef<Layout>();
   const highlightRing = createRef<Circle>();
-  const node10 = createRef<TreeNode>();
-  const node20 = createRef<TreeNode>();
-  const node30 = createRef<TreeNode>();
-  const node40 = createRef<TreeNode>();
-  const node50 = createRef<TreeNode>();
-  const line10_20Ref = createRef<Line>();
-  const line10_30Ref = createRef<Line>();
-  const line30_40Ref = createRef<Line>();
-  const line30_50Ref = createRef<Line>();
+
+  const nodeA = createRef<TreeNode>();
+  const nodeB = createRef<TreeNode>();
+  const nodeC = createRef<TreeNode>();
+  const nodeD = createRef<TreeNode>();
+  const nodeE = createRef<TreeNode>();
+
+  const lineA_BRef = createRef<Line>();
+  const lineA_CRef = createRef<Line>();
+  const lineC_DRef = createRef<Line>();
+  const lineC_ERef = createRef<Line>();
+
+  const evalBadge = createRef<Rect>();
+  const evalText = createRef<Txt>();
 
   view.add(
     <Layout
@@ -57,39 +65,49 @@ export default makeScene2D(function* (view) {
       <Layout
         direction={"column"}
         alignItems={"center"}
+        justifyContent={"center"}
         width={800}
         height={"100%"}
         padding={60}
-        gap={100}
         layout
       >
-        <Txt
-          ref={treeHeaderRef}
-          text="Working Example"
-          fontFamily="monospace"
-          fill={colors.mutedText}
-          fontSize={40}
-          textAlign={"center"}
-          opacity={0}
-          y={10}
-        />
-
         <Layout x={-100} ref={treeContainer} layout={false}>
-          {/* Animated Orange Outline Ring */}
           <Circle
             ref={highlightRing}
             width={100}
             height={100}
-            stroke={colors.highlight}
-            lineWidth={8}
+            stroke={"#FFFFFF"}
+            lineWidth={4}
             opacity={0}
             scale={0.8}
             zIndex={10}
           />
 
+          <Rect
+            ref={evalBadge}
+            padding={[10, 20]}
+            radius={20}
+            fill={colors.background}
+            stroke={colors.stroke}
+            lineWidth={2}
+            opacity={0}
+            scale={0.5}
+            zIndex={20}
+            layout
+          >
+            <Txt
+              ref={evalText}
+              text="p a = false"
+              fontFamily="monospace"
+              fontWeight={700}
+              fontSize={32}
+              fill={colors.text}
+            />
+          </Rect>
+
           <Line
-            ref={line10_20Ref}
-            points={[() => node10().position(), () => node20().position()]}
+            ref={lineA_BRef}
+            points={[() => nodeA().position(), () => nodeB().position()]}
             stroke={"#7DC4E44D"}
             lineWidth={4}
             end={0}
@@ -97,8 +115,8 @@ export default makeScene2D(function* (view) {
           />
 
           <Line
-            ref={line10_30Ref}
-            points={[() => node10().position(), () => node30().position()]}
+            ref={lineA_CRef}
+            points={[() => nodeA().position(), () => nodeC().position()]}
             stroke={"#7DC4E44D"}
             lineWidth={4}
             end={0}
@@ -106,8 +124,8 @@ export default makeScene2D(function* (view) {
           />
 
           <Line
-            ref={line30_40Ref}
-            points={[() => node30().position(), () => node40().position()]}
+            ref={lineC_DRef}
+            points={[() => nodeC().position(), () => nodeD().position()]}
             stroke={"#7DC4E44D"}
             lineWidth={4}
             end={0}
@@ -115,54 +133,51 @@ export default makeScene2D(function* (view) {
           />
 
           <Line
-            ref={line30_50Ref}
-            points={[() => node30().position(), () => node50().position()]}
+            ref={lineC_ERef}
+            points={[() => nodeC().position(), () => nodeE().position()]}
             stroke={"#7DC4E44D"}
             lineWidth={4}
             end={0}
             lineDash={[10, 10]}
           />
 
-          {/* Level 1: Root */}
           <TreeNode
-            ref={node10}
-            value={"10"}
+            ref={nodeA}
+            value={"a"}
             x={0}
             y={-200}
             opacity={0}
             scale={0.7}
           />
 
-          {/* Level 2 */}
           <TreeNode
-            ref={node20}
-            value={"20"}
+            ref={nodeB}
+            value={"b"}
             x={-200}
             y={0}
             opacity={0}
             scale={0.7}
           />
           <TreeNode
-            ref={node30}
-            value={"30"}
+            ref={nodeC}
+            value={"c"}
             x={200}
             y={0}
             opacity={0}
             scale={0.7}
           />
 
-          {/* Level 3 Leaves and Nodes */}
           <TreeNode
-            ref={node40}
-            value={"40"}
+            ref={nodeD}
+            value={"d"}
             x={0}
             y={200}
             opacity={0}
             scale={0.7}
           />
           <TreeNode
-            ref={node50}
-            value={"50"}
+            ref={nodeE}
+            value={"e"}
             x={400}
             y={200}
             opacity={0}
@@ -212,7 +227,8 @@ export default makeScene2D(function* (view) {
     </Layout>,
   );
 
-  // Initial Entrance: Fades and slides in headers alongside side panel
+  yield* slideTransition(Direction.Right);
+
   yield* all(
     panelRef().opacity(1, 0.6, easeOutCubic),
     problemHeader().opacity(1, 0.5, easeOutCubic),
@@ -221,85 +237,90 @@ export default makeScene2D(function* (view) {
     textRef().y(0, 0.7, easeOutCubic),
   );
 
-  yield* beginSlide("tree_reveal");
-
-  yield* all(
-    treeHeaderRef().opacity(1, 0.6, easeOutCubic),
-    treeHeaderRef().y(0, 0.6, easeOutCubic),
-  );
-
-  // Helper for subtle node pop-in animation
   const popNode = (node: TreeNode) =>
     all(node.opacity(1, 0.35, easeOutCubic), node.scale(1, 0.45, easeOutBack));
 
-  // Level 1 Reveal: Root Node 10
-  yield* popNode(node10());
+  yield* popNode(nodeA());
   yield* waitFor(0.1);
 
-  // Edges expand to Level 2
   yield* all(
-    line10_20Ref().end(1, 0.4, easeOutCubic),
-    line10_30Ref().end(1, 0.4, easeOutCubic),
+    lineA_BRef().end(1, 0.4, easeOutCubic),
+    lineA_CRef().end(1, 0.4, easeOutCubic),
   );
 
-  // Level 2 Reveal: Nodes 20 & 30
-  yield* sequence(0.08, popNode(node20()), popNode(node30()));
+  yield* sequence(0.08, popNode(nodeB()), popNode(nodeC()));
   yield* waitFor(0.1);
 
-  // Edges expand to Level 3
   yield* all(
-    line30_40Ref().end(1, 0.4, easeOutCubic),
-    line30_50Ref().end(1, 0.4, easeOutCubic),
+    lineC_DRef().end(1, 0.4, easeOutCubic),
+    lineC_ERef().end(1, 0.4, easeOutCubic),
   );
 
-  // Level 3 Reveal: Nodes 40 & 50
-  yield* sequence(0.08, popNode(node40()), popNode(node50()));
+  yield* sequence(0.08, popNode(nodeD()), popNode(nodeE()));
   yield* waitFor(0.1);
 
-  // Pre-Order Highlight Traversal (Root -> Left -> Right): 10 -> 20 -> 30 -> 40 -> 50
-  yield* beginSlide("preorder_traversal");
+  function* evaluateNode(node: TreeNode, label: string, satisfies: boolean) {
+    const pos = node.position();
 
-  // Helper function to animate node highlight with growing/shrinking orange outline
-  function* highlightNode(node: TreeNode) {
-    // Snap ring position to target node
-    highlightRing().position(node.position());
+    highlightRing().stroke("#FFFFFF");
+    highlightRing().position(pos);
 
-    // Expand and fade-in the orange outline while slightly scaling node
     yield* all(
-      node.scale(1.15, 0.25, easeOutCubic),
-      highlightRing().scale(1.4, 0.35, easeOutCubic),
+      node.scale(1.15, 0.2, easeOutCubic),
+      highlightRing().scale(1.4, 0.3, easeOutCubic),
       highlightRing().opacity(1, 0.2, easeOutCubic),
     );
 
-    yield* waitFor(0.1);
+    evalBadge().position({ x: pos.x, y: pos.y - 125 });
+    evalBadge().stroke(colors.stroke);
+    evalText().text(`p ${label} = ${satisfies ? "true" : "false"}`);
 
-    // Shrink back down and fade-out outline ring
     yield* all(
-      node.scale(1.0, 0.25, easeOutCubic),
-      highlightRing().scale(0.8, 0.35, easeOutCubic),
-      highlightRing().opacity(0, 0.2, easeOutCubic),
+      evalBadge().opacity(1, 0.2, easeOutCubic),
+      evalBadge().scale(1, 0.25, easeOutBack),
     );
+
+    yield* waitFor(0.15);
+
+    if (!satisfies) {
+      yield* sequence(
+        0.04,
+        all(
+          node.x(pos.x - 4, 0.04, easeInOutSine),
+          highlightRing().stroke(colors.failure, 0.2, easeOutCubic),
+          evalBadge().stroke(colors.failure, 0.2, easeOutCubic),
+        ),
+        node.x(pos.x + 4, 0.04, easeInOutSine),
+        node.x(pos.x - 2, 0.04, easeInOutSine),
+        node.x(pos.x, 0.04, easeInOutSine),
+      );
+
+      yield* waitFor(0.2);
+
+      yield* all(
+        node.scale(1.0, 0.2, easeOutCubic),
+        highlightRing().scale(0.8, 0.25, easeOutCubic),
+        highlightRing().opacity(0, 0.2, easeOutCubic),
+        evalBadge().opacity(0, 0.2, easeOutCubic),
+        evalBadge().scale(0.5, 0.2, easeOutCubic),
+      );
+    } else {
+      yield* all(
+        node.scale(1.25, 0.3, easeOutBack),
+        highlightRing().stroke(colors.success, 0.2, easeOutCubic),
+        evalBadge().stroke(colors.success, 0.2, easeOutCubic),
+        highlightRing().scale(1.6, 0.3, easeOutBack),
+      );
+    }
   }
 
-  // Traverse 10 (Root)
-  yield* highlightNode(node10());
+  yield* evaluateNode(nodeA(), "a", false);
   yield* waitFor(0.15);
 
-  // Traverse 20 (Left Subtree of 10)
-  yield* highlightNode(node20());
+  yield* evaluateNode(nodeB(), "b", false);
   yield* waitFor(0.15);
 
-  // Traverse 30 (Right Subtree of 10)
-  yield* highlightNode(node30());
-  yield* waitFor(0.15);
-
-  // Traverse 40 (Left Subtree of 30)
-  yield* highlightNode(node40());
-  yield* waitFor(0.15);
-
-  // Traverse 50 (Right Subtree of 30)
-  yield* highlightNode(node50());
-  yield* waitFor(0.15);
+  yield* evaluateNode(nodeC(), "c", true);
 
   yield* beginSlide("problem-statement");
 });
