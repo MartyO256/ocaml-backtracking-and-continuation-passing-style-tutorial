@@ -21,13 +21,13 @@ import {
 import { TreeNode } from "../components/tree-node";
 
 const colors = {
-  panel: "#0c0e1a80",
+  panel: "#0c0e1a",
   accent: "#6c9aea",
   success: "#4CAF50",
   failure: "#F44336",
   text: "#F3F4F6",
-  stroke: "#305698",
-  background: "#1E293B",
+  stroke: "#6c9aea",
+  background: "#0c0e1a",
 };
 
 export default makeScene2D(function* (view) {
@@ -92,7 +92,7 @@ export default makeScene2D(function* (view) {
             lineWidth={2}
             opacity={0}
             scale={0.5}
-            zIndex={20}
+            zIndex={100}
             layout
           >
             <Txt
@@ -109,7 +109,7 @@ export default makeScene2D(function* (view) {
             ref={lineA_BRef}
             points={[() => nodeA().position(), () => nodeB().position()]}
             stroke={"#7DC4E44D"}
-            lineWidth={4}
+            lineWidth={10}
             end={0}
             lineDash={[10, 10]}
           />
@@ -118,7 +118,7 @@ export default makeScene2D(function* (view) {
             ref={lineA_CRef}
             points={[() => nodeA().position(), () => nodeC().position()]}
             stroke={"#7DC4E44D"}
-            lineWidth={4}
+            lineWidth={10}
             end={0}
             lineDash={[10, 10]}
           />
@@ -127,7 +127,7 @@ export default makeScene2D(function* (view) {
             ref={lineC_DRef}
             points={[() => nodeC().position(), () => nodeD().position()]}
             stroke={"#7DC4E44D"}
-            lineWidth={4}
+            lineWidth={10}
             end={0}
             lineDash={[10, 10]}
           />
@@ -136,7 +136,7 @@ export default makeScene2D(function* (view) {
             ref={lineC_ERef}
             points={[() => nodeC().position(), () => nodeE().position()]}
             stroke={"#7DC4E44D"}
-            lineWidth={4}
+            lineWidth={10}
             end={0}
             lineDash={[10, 10]}
           />
