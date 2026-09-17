@@ -1,0 +1,27 @@
+{
+  "name": "presentation",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "start": "vite",
+    "serve": "vite",
+    "build": "tsc && vite build",
+    "postinstall": "patch-package"
+  },
+  "dependencies": {
+    "@canvas-commons/2d": "^0.3.1",
+    "@canvas-commons/core": "^0.3.1",
+    "@canvas-commons/ffmpeg": "^0.3.1",
+    "@codemirror/legacy-modes": "^6.5.4",
+    "@codemirror/theme-one-dark": "^6.1.3"
+  },
+  "devDependencies": {
+    "@canvas-commons/editor": "^0.3.1",
+    "@canvas-commons/vite-plugin": "^0.3.1",
+    "@types/node": "^26.5.1",
+    "patch-package": "^8.0.1",
+    "postinstall-postinstall": "^2.1.0",
+    "typescript": "^5.2.2",
+    "vite": "^4.0.0"
+  }
+}
