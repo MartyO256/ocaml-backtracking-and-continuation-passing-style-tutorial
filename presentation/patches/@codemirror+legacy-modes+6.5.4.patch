@@ -1,0 +1,191 @@
+diff --git a/node_modules/@codemirror/legacy-modes/mode/mllike.cjs b/node_modules/@codemirror/legacy-modes/mode/mllike.cjs
+index 374ec86..5e39808 100644
+--- a/node_modules/@codemirror/legacy-modes/mode/mllike.cjs
++++ b/node_modules/@codemirror/legacy-modes/mode/mllike.cjs
+@@ -42,38 +42,58 @@ function mlLike(parserConfig) {
+       state.tokenize = tokenString;
+       return state.tokenize(stream, state);
+     }
++
+     if (ch === '{') {
+       if (stream.eat('|')) {
+         state.longString = true;
+         state.tokenize = tokenLongString;
+         return state.tokenize(stream, state);
+       }
++      // Return explicit bracket token for standalone '{'
++      return "bracket";
+     }
++
+     if (ch === '(') {
+       if (stream.match(/^\*(?!\))/)) {
+         state.commentLevel++;
+         state.tokenize = tokenComment;
+         return state.tokenize(stream, state);
+       }
++      // Return explicit bracket token for standalone '('
++      return "bracket";
++    }
++
++    // Handle closing brackets explicitly
++    if (ch === '}' || ch === ')' || ch === ']' || ch === '[') {
++      return "bracket";
+     }
++
++    // Handle standard punctuation (semicolons, commas)
++    if (ch === ';' || ch === ',') {
++      return "punctuation";
++    }
++
+     if (ch === '~' || ch === '?') {
+       stream.eatWhile(/\w/);
+       return 'variableName.special';
+     }
++
+     if (ch === '`') {
+       stream.eatWhile(/\w/);
+       return 'quote';
+     }
++
+     if (ch === '/' && parserConfig.slashComments && stream.eat('/')) {
+       stream.skipToEnd();
+       return 'comment';
+     }
++
+     if (/\d/.test(ch)) {
+       if (ch === '0' && stream.eat(/[bB]/)) {
+         stream.eatWhile(/[01]/);
+-      } if (ch === '0' && stream.eat(/[xX]/)) {
++      } else if (ch === '0' && stream.eat(/[xX]/)) {
+         stream.eatWhile(/[0-9a-fA-F]/);
+-      } if (ch === '0' && stream.eat(/[oO]/)) {
++      } else if (ch === '0' && stream.eat(/[oO]/)) {
+         stream.eatWhile(/[0-7]/);
+       } else {
+         stream.eatWhile(/[\d_]/);
+@@ -86,15 +106,19 @@ function mlLike(parserConfig) {
+       }
+       return 'number';
+     }
+-    if ( /[+\-*&%=<>!?|@\.~:]/.test(ch)) {
++
++    if (/[+\-*&%=<>!?|@\.~:]/.test(ch)) {
+       return 'operator';
+     }
++
+     if (/[\w\xa1-\uffff]/.test(ch)) {
+       stream.eatWhile(/[\w\xa1-\uffff]/);
+       var cur = stream.current();
+       return words.hasOwnProperty(cur) ? words[cur] : 'variable';
+     }
+-    return null
++
++    // Catch-all fallback for any unhandled character so Motion Canvas doesn't drop it
++    return "punct";
+   }
+ 
+   function tokenString(stream, state) {
+@@ -177,7 +201,6 @@ const oCaml = mlLike({
+     'sig': 'keyword',
+     'to': 'keyword',
+     'try': 'keyword',
+-    'value': 'keyword',
+     'virtual': 'keyword',
+     'when': 'keyword',
+ 
+diff --git a/node_modules/@codemirror/legacy-modes/mode/mllike.js b/node_modules/@codemirror/legacy-modes/mode/mllike.js
+index 4257764..d265f2e 100644
+--- a/node_modules/@codemirror/legacy-modes/mode/mllike.js
++++ b/node_modules/@codemirror/legacy-modes/mode/mllike.js
+@@ -38,38 +38,58 @@ function mlLike(parserConfig) {
+       state.tokenize = tokenString;
+       return state.tokenize(stream, state);
+     }
++
+     if (ch === '{') {
+       if (stream.eat('|')) {
+         state.longString = true;
+         state.tokenize = tokenLongString;
+         return state.tokenize(stream, state);
+       }
++      // Return explicit bracket token for standalone '{'
++      return "bracket";
+     }
++
+     if (ch === '(') {
+       if (stream.match(/^\*(?!\))/)) {
+         state.commentLevel++;
+         state.tokenize = tokenComment;
+         return state.tokenize(stream, state);
+       }
++      // Return explicit bracket token for standalone '('
++      return "bracket";
++    }
++
++    // Handle closing brackets explicitly
++    if (ch === '}' || ch === ')' || ch === ']' || ch === '[') {
++      return "bracket";
+     }
++
++    // Handle standard punctuation (semicolons, commas)
++    if (ch === ';' || ch === ',') {
++      return "punctuation";
++    }
++
+     if (ch === '~' || ch === '?') {
+       stream.eatWhile(/\w/);
+       return 'variableName.special';
+     }
++
+     if (ch === '`') {
+       stream.eatWhile(/\w/);
+       return 'quote';
+     }
++
+     if (ch === '/' && parserConfig.slashComments && stream.eat('/')) {
+       stream.skipToEnd();
+       return 'comment';
+     }
++
+     if (/\d/.test(ch)) {
+       if (ch === '0' && stream.eat(/[bB]/)) {
+         stream.eatWhile(/[01]/);
+-      } if (ch === '0' && stream.eat(/[xX]/)) {
+-        stream.eatWhile(/[0-9a-fA-F]/)
+-      } if (ch === '0' && stream.eat(/[oO]/)) {
++      } else if (ch === '0' && stream.eat(/[xX]/)) {
++        stream.eatWhile(/[0-9a-fA-F]/);
++      } else if (ch === '0' && stream.eat(/[oO]/)) {
+         stream.eatWhile(/[0-7]/);
+       } else {
+         stream.eatWhile(/[\d_]/);
+@@ -82,15 +102,19 @@ function mlLike(parserConfig) {
+       }
+       return 'number';
+     }
+-    if ( /[+\-*&%=<>!?|@\.~:]/.test(ch)) {
++
++    if (/[+\-*&%=<>!?|@\.~:]/.test(ch)) {
+       return 'operator';
+     }
++
+     if (/[\w\xa1-\uffff]/.test(ch)) {
+       stream.eatWhile(/[\w\xa1-\uffff]/);
+       var cur = stream.current();
+       return words.hasOwnProperty(cur) ? words[cur] : 'variable';
+     }
+-    return null
++
++    // Catch-all fallback for any unhandled character so Motion Canvas doesn't drop it
++    return "punct";
+   }
+ 
+   function tokenString(stream, state) {
+@@ -175,7 +199,6 @@ export const oCaml = mlLike({
+     'sig': 'keyword',
+     'to': 'keyword',
+     'try': 'keyword',
+-    'value': 'keyword',
+     'virtual': 'keyword',
+     'when': 'keyword',
+ 
