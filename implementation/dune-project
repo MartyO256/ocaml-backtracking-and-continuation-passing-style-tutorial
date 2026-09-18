@@ -13,6 +13,9 @@
  (synopsis "A tutorial on backtracking search")
  (description
   "A tutorial on implementing a backtracking search algorithm on binary trees using continuation-passing style.")
- (depends ocaml dune)
+ (depends
+  ocaml
+  dune
+  (ppx_inline_test :with-test))
  (allow_empty)
  (tags (tutorial)))

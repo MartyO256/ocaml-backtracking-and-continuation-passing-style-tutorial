@@ -9,6 +9,7 @@ tags: ["tutorial"]
 depends: [
   "ocaml"
   "dune" {>= "3.8"}
+  "ppx_inline_test" {with-test}
   "odoc" {with-doc}
 ]
 build: [
