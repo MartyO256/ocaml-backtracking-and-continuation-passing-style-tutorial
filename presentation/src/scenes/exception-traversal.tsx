@@ -17,11 +17,15 @@ const colors = {
   line: "#7DC4E44D",
   tryText: "#E06C75",
   withText: "#61AFEF",
-  statusText: "#ABB2BF",
+  callStackText: "#181926",
+  callStackTitle: "#ABB2BF",
   errorText: "#E06C75",
   successText: "#98C379",
   labelBg: "#1e222a",
   labelBorder: "#3E4451",
+  stackBg: "#21252B",
+  stackFrameBg: "#61AFEF",
+  stackBorder: "#3E4451",
 };
 
 export default makeScene2D(function* (view) {
@@ -46,6 +50,16 @@ export default makeScene2D(function* (view) {
   const tryLabel = createRef<Txt>();
   const withLabel = createRef<Txt>();
 
+  const stackContainer = createRef<Rect>();
+  const stackFrame1 = createRef<Rect>();
+  const replacementFrame = createRef<Rect>();
+  const replacementText = createRef<Txt>();
+  const stackFrame2 = createRef<Rect>();
+  const stackFrame3 = createRef<Rect>();
+  const stackText1 = createRef<Txt>();
+  const stackText2 = createRef<Txt>();
+  const stackText3 = createRef<Txt>();
+
   view.add(
     <Layout
       direction={"column"}
@@ -54,6 +68,102 @@ export default makeScene2D(function* (view) {
       width={"100%"}
       height={"100%"}
     >
+      <Rect
+        ref={stackContainer}
+        position={[600, -310]}
+        direction={"column"}
+        layout
+        padding={16}
+        gap={16}
+        fill={colors.stackBg}
+        stroke={colors.labelBorder}
+        lineWidth={2}
+        radius={12}
+        opacity={0}
+        zIndex={30}
+      >
+        <Txt
+          text="Call Stack"
+          fontSize={40}
+          fontFamily="monospace"
+          fontWeight={700}
+          fill={colors.callStackTitle}
+          marginBottom={4}
+        />
+
+        <Rect
+          ref={stackFrame1}
+          layout
+          width={300}
+          height={65}
+          alignItems="center"
+          justifyContent="center"
+          fill={colors.stackFrameBg}
+          stroke={colors.stackBorder}
+          lineWidth={2}
+          radius={8}
+          opacity={0}
+          scale={0.8}
+        >
+          <Txt
+            ref={stackText1}
+            text="find 10"
+            fontSize={30}
+            fontFamily="monospace"
+            fontWeight={600}
+            fill={colors.callStackText}
+          />
+        </Rect>
+
+        <Rect
+          ref={stackFrame2}
+          layout
+          width={300}
+          height={65}
+          alignItems="center"
+          justifyContent="center"
+          fill={colors.stackFrameBg}
+          stroke={colors.stackBorder}
+          lineWidth={2}
+          radius={8}
+          opacity={0}
+          scale={0.8}
+        >
+          <Txt
+            ref={stackText2}
+            text="find 20"
+            fontSize={30}
+            fontFamily="monospace"
+            fontWeight={600}
+            fill={colors.callStackText}
+          />
+        </Rect>
+
+        <Rect
+          ref={stackFrame3}
+          layout
+          width={300}
+          height={65}
+          alignItems="center"
+          justifyContent="center"
+          fill={colors.stackFrameBg}
+          stroke={colors.stackBorder}
+          lineWidth={2}
+          radius={8}
+          opacity={0}
+          scale={0.8}
+        >
+          <Txt
+            ref={stackText3}
+            text="find Empty"
+            fontSize={30}
+            fontFamily="monospace"
+            fontWeight={600}
+            fill={colors.callStackText}
+          />
+        </Rect>
+      </Rect>
+
       <Layout
         width={"100%"}
         height={600}
@@ -133,7 +243,7 @@ export default makeScene2D(function* (view) {
           ref={node10}
           value={"10"}
           x={0}
-          y={-180}
+          y={-220}
           opacity={0}
           scale={0.7}
         />
@@ -141,7 +251,7 @@ export default makeScene2D(function* (view) {
         <TreeNode
           ref={node20}
           value={"20"}
-          x={-280}
+          x={-360}
           y={0}
           opacity={0}
           scale={0.7}
@@ -150,16 +260,16 @@ export default makeScene2D(function* (view) {
         <TreeNode
           ref={node30}
           value={"30"}
-          x={280}
+          x={360}
           y={0}
           opacity={0}
           scale={0.7}
         />
 
-        <EmptyNode ref={empty20L} x={-420} y={180} opacity={0} scale={0.7} />
-        <EmptyNode ref={empty20R} x={-140} y={180} opacity={0} scale={0.7} />
-        <EmptyNode ref={empty30L} x={140} y={180} opacity={0} scale={0.7} />
-        <EmptyNode ref={empty30R} x={420} y={180} opacity={0} scale={0.7} />
+        <EmptyNode ref={empty20L} x={-520} y={220} opacity={0} scale={0.7} />
+        <EmptyNode ref={empty20R} x={-200} y={220} opacity={0} scale={0.7} />
+        <EmptyNode ref={empty30L} x={200} y={220} opacity={0} scale={0.7} />
+        <EmptyNode ref={empty30R} x={520} y={220} opacity={0} scale={0.7} />
 
         <Rect
           ref={tryBox}
@@ -212,6 +322,31 @@ export default makeScene2D(function* (view) {
     </Layout>,
   );
 
+  view.add(
+    <Rect
+      ref={replacementFrame}
+      width={300}
+      height={65}
+      alignItems="center"
+      justifyContent="center"
+      fill={colors.stackFrameBg}
+      stroke={colors.stackBorder}
+      lineWidth={2}
+      radius={8}
+      opacity={0}
+      zIndex={100}
+    >
+      <Txt
+        ref={replacementText}
+        text="find 30"
+        fontSize={30}
+        fontFamily="monospace"
+        fontWeight={600}
+        fill={colors.callStackText}
+      />
+    </Rect>,
+  );
+
   function* shakeNodeOnly(node: { position: any }) {
     const orig = node.position();
     const origX = orig.x;
@@ -233,14 +368,29 @@ export default makeScene2D(function* (view) {
     duration = 0.4,
   ) {
     const pos = targetNode.position();
-    const tryOffset = 70 + tryTextVal.length * 7;
-    const withOffset = 70 + withTextVal.length * 7;
+    const tryOffset = 90 + tryTextVal.length * 7;
+    const withOffset = 90 + withTextVal.length * 7;
 
     yield* all(
       tryLabel().text(tryTextVal, duration),
       withLabel().text(withTextVal, duration),
       tryBox().position([pos.x - tryOffset, pos.y], duration, easeInOutCubic),
       withBox().position([pos.x + withOffset, pos.y], duration, easeInOutCubic),
+    );
+  }
+
+  function* pushFrame(frame: Rect, textObj: Txt, label: string) {
+    textObj.text(label);
+    yield* all(
+      frame.opacity(1, 0.25, easeOutCubic),
+      frame.scale(1, 0.25, easeOutElastic),
+    );
+  }
+
+  function* popFrame(frame: Rect) {
+    yield* all(
+      frame.opacity(0, 0.2, easeOutCubic),
+      frame.scale(0.8, 0.2, easeOutCubic),
     );
   }
 
@@ -277,39 +427,76 @@ export default makeScene2D(function* (view) {
   withLabel().text(")");
 
   yield* all(
+    stackContainer().opacity(1, 0.4, easeOutCubic),
     tryBox().opacity(1, 0.3, easeOutCubic),
     withBox().opacity(1, 0.3, easeOutCubic),
+    pushFrame(stackFrame1(), stackText1(), "find 10"),
   );
 
   yield* beginSlide("2_node20_descend");
 
-  yield* moveTraversalTo(node20(), "try (", ") with");
+  yield* all(
+    moveTraversalTo(node20(), "try (", ") with"),
+    pushFrame(stackFrame2(), stackText2(), "find 20"),
+  );
 
   yield* beginSlide("3_empty20L_exception");
 
-  yield* moveTraversalTo(empty20L(), "try (try (", ") with) with");
+  yield* all(
+    moveTraversalTo(empty20L(), "try (try (", ") with) with"),
+    pushFrame(stackFrame3(), stackText3(), "find Empty"),
+  );
   yield* shakeNodeOnly(empty20L());
 
   yield* beginSlide("4_backtrack_node20");
 
-  yield* moveTraversalTo(node20(), "try (", ") with");
+  yield* all(
+    moveTraversalTo(node20(), "try (", ") with"),
+    popFrame(stackFrame3()),
+  );
 
-  yield* waitFor(0.3);
+  yield* beginSlide("5_backtrack_node20");
 
-  yield* moveTraversalTo(empty20R(), "try (", ") with");
+  const targetPos20 = stackFrame2().absolutePosition();
+  replacementText().text("find Empty");
+  replacementFrame().absolutePosition([targetPos20.x + 350, targetPos20.y]);
+
+  yield* all(
+    moveTraversalTo(empty20R(), "try (", ") with"),
+    replacementFrame().opacity(1, 0.5, easeOutCubic),
+    replacementFrame().absolutePosition(targetPos20, 1, easeOutCubic),
+  );
+
+  stackText2().text("find Empty");
+  replacementFrame().opacity(0);
+
   yield* shakeNodeOnly(empty20R());
 
   yield* beginSlide("6_backtrack_node20_fail");
 
-  yield* moveTraversalTo(node20(), "try (", ") with");
+  yield* all(
+    moveTraversalTo(node20(), "try (", ") with"),
+    popFrame(stackFrame2()),
+  );
 
   yield* waitFor(0.3);
 
-  yield* moveTraversalTo(node10(), "(", ")");
+  yield* all(moveTraversalTo(node10(), "(", ")"), popFrame(stackFrame2()));
 
-  yield* waitFor(0.3);
+  yield* beginSlide("7_node30_success");
 
-  yield* moveTraversalTo(node30(), "(", ")");
+  const targetPos10 = stackFrame1().absolutePosition();
+  replacementText().text("find 30");
+  replacementFrame().absolutePosition([targetPos10.x + 350, targetPos10.y]);
+
+  yield* all(
+    moveTraversalTo(node30(), "(", ")"),
+    replacementFrame().opacity(1, 0.5, easeOutCubic),
+    replacementFrame().absolutePosition(targetPos10, 1, easeOutCubic),
+  );
+
+  stackText1().text("find 30");
+  replacementFrame().opacity(0);
 
   yield* beginSlide("8_node30_success");
 
@@ -317,6 +504,7 @@ export default makeScene2D(function* (view) {
     node30().scale(1.2, 0.3, easeOutElastic),
     tryBox().opacity(0, 0.3),
     withBox().opacity(0, 0.3),
+    popFrame(stackFrame1()),
   );
 
   yield* beginSlide("complete");
