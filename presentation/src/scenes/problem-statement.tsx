@@ -213,7 +213,7 @@ export default makeScene2D(function* (view) {
           <Txt
             ref={textRef}
             text={
-              "Implement pre-order depth-first search for a binary tree using recursion. Given a predicate and the root of a binary tree, return the first element that satisfies the predicate."
+              "Implement depth-first search for a binary tree using recursion. Given a predicate and the root of a binary tree, return the first element that satisfies the predicate."
             }
             fill={colors.text}
             fontSize={52}
@@ -295,7 +295,7 @@ export default makeScene2D(function* (view) {
         node.x(pos.x, 0.04, easeInOutSine),
       );
 
-      yield* waitFor(0.2);
+      yield* waitFor(1);
 
       yield* all(
         node.scale(1.0, 0.2, easeOutCubic),
