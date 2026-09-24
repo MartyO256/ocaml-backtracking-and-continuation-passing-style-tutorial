@@ -217,17 +217,12 @@ let p : int predicate = fun v -> v >= 30` + "\u200B";
 
   yield* slideTransition(Direction.Right);
 
-  // 1. Révéler le code en premier
   yield* codeRef().opacity(1, 0.5, easeOutCubic);
 
-  // 2. Révéler les nœuds couche par couche (de haut en bas)
-  // Racine (10)
   yield* popNodeHandcrafted(node10());
 
-  // Deuxième niveau (20, 30)
   yield* all(popNodeHandcrafted(node20()), popNodeHandcrafted(node30()));
 
-  // Troisième niveau (feuilles Empty)
   yield* all(
     popNodeHandcrafted(empty20L()),
     popNodeHandcrafted(empty20R()),
@@ -235,14 +230,11 @@ let p : int predicate = fun v -> v >= 30` + "\u200B";
     popNodeHandcrafted(empty30R()),
   );
 
-  // 3. Révéler les arêtes (de haut en bas)
-  // Arêtes du haut (du nœud 10 vers 20 et 30)
   yield* all(
     line10_20Ref().end(1, 0.4, easeInOutCubic),
     line10_30Ref().end(1, 0.4, easeInOutCubic),
   );
 
-  // Arêtes du bas (des nœuds 20/30 vers les feuilles Empty)
   yield* all(
     line20_emptyL().end(1, 0.4, easeInOutCubic),
     line20_emptyR().end(1, 0.4, easeInOutCubic),

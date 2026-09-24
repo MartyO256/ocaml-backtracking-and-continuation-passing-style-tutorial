@@ -9,7 +9,6 @@ import {
   slideTransition,
 } from "@canvas-commons/core";
 
-// Explicit imports for step01.ml through step53.ml
 import step01 from "./../cps-evaluation/step01.ml?raw";
 import step02 from "./../cps-evaluation/step02.ml?raw";
 import step03 from "./../cps-evaluation/step03.ml?raw";
@@ -142,7 +141,6 @@ export default makeScene2D(function* (view) {
 
   yield* slideTransition(Direction.Right);
 
-  // Fully unrolled step transitions
   yield* beginSlide("cps-evaluation-step-1");
   yield* code().code(CODE_STEPS[1], 1).wait(0.5);
 
