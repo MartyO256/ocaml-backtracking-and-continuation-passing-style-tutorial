@@ -3,5 +3,13 @@ import canvasCommons from "@canvas-commons/vite-plugin";
 import ffmpeg from "@canvas-commons/ffmpeg";
 
 export default defineConfig({
+  build: {
+    target: "esnext",
+  },
   plugins: [canvasCommons(), ffmpeg()],
+  optimizeDeps: {
+    esbuildOptions: {
+      target: "esnext",
+    },
+  },
 });
