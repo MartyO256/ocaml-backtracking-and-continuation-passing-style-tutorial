@@ -12,7 +12,12 @@ import {
   Rect,
   Txt,
 } from "@canvas-commons/2d";
-import { createRef } from "@canvas-commons/core";
+import {
+  beginSlide,
+  createRef,
+  Direction,
+  slideTransition,
+} from "@canvas-commons/core";
 
 import ocamlLogo from "./../assets/ocaml-colour-logo.svg";
 
@@ -69,7 +74,7 @@ let _ = find_cps p t (fun v -> v) (fun () -> -1)`;
 
 const colors = {
   bg: "rgb(3 3 3)",
-  leftPanelBg: "#0a0f1d", // Dark bluish-grey
+  leftPanelBg: "#0a0f1d",
   textBright: "#F3F4F6",
   accentBlue: "#6c9aea",
   ocamlOrange: "#EC6813",
@@ -92,7 +97,6 @@ export default makeScene2D(function* (view) {
       fill={colors.bg}
       clip={true}
     >
-      {/* --- BACKGROUND ABSTRACT DFS TREE --- */}
       <Layout
         position={[320, 0]}
         rotation={-16}
@@ -137,7 +141,6 @@ export default makeScene2D(function* (view) {
           lineDash={[12, 10]}
         />
 
-        {/* DFS Traversal Path */}
         <Line
           points={[
             [0, -220],
@@ -155,7 +158,6 @@ export default makeScene2D(function* (view) {
           lineWidth={10}
         />
 
-        {/* Nodes */}
         <Circle
           x={-260}
           y={-40}
@@ -228,7 +230,6 @@ export default makeScene2D(function* (view) {
         />
       </Layout>
 
-      {/* --- ANGLED LEFT PANEL (NO BORDER LINE) --- */}
       <Rect
         position={[-650, 0]}
         rotation={6}
@@ -247,7 +248,6 @@ export default makeScene2D(function* (view) {
         />
       </Rect>
 
-      {/* --- FOREGROUND CONTENT CONTAINER (PERFECTLY CENTERED) --- */}
       <Layout
         direction={"column"}
         alignItems={"center"}
@@ -257,7 +257,6 @@ export default makeScene2D(function* (view) {
         width={1600}
         layout
       >
-        {/* Main Title Block */}
         <Layout direction={"column"} alignItems={"center"} gap={28} layout>
           <Layout direction={"row"} alignItems={"center"} gap={36} layout>
             <Txt
@@ -270,11 +269,9 @@ export default makeScene2D(function* (view) {
             <Img src={ocamlLogo} height={145} />
           </Layout>
 
-          {/* Orange Accent Line */}
           <Rect width={1150} height={8} fill={colors.ocamlOrange} radius={4} />
         </Layout>
 
-        {/* Subtitle */}
         <Txt
           text="Exceptions vs. Continuation-Passing Style"
           fontSize={48}
@@ -286,4 +283,8 @@ export default makeScene2D(function* (view) {
       </Layout>
     </Rect>,
   );
+
+  yield* slideTransition(Direction.Right, 1);
+
+  yield* beginSlide("thumbnail");
 });

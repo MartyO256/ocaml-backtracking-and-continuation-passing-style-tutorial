@@ -1,5 +1,12 @@
 import { Layout, Rect, makeScene2D, Txt, Img } from "@canvas-commons/2d";
-import { all, beginSlide, createRef, easeOutCubic } from "@canvas-commons/core";
+import {
+  all,
+  beginSlide,
+  createRef,
+  Direction,
+  easeOutCubic,
+  slideTransition,
+} from "@canvas-commons/core";
 
 import ocamlLogo from "./../assets/ocaml-colour-logo.svg";
 
@@ -46,6 +53,10 @@ export default makeScene2D(function* (view) {
       </Txt>
     </Layout>,
   );
+
+  yield* slideTransition(Direction.Right, 1);
+
+  yield* beginSlide("title");
 
   yield* all(
     titleText().opacity(1, 0.5, easeOutCubic),
