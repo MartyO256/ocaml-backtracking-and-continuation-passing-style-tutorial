@@ -71,8 +71,6 @@ export default makeScene2D(function* (view) {
 
   yield* slideTransition(Direction.Right);
 
-  yield* beginSlide("outro");
-
   yield* all(
     titleText().opacity(1, 0.5, easeOutCubic),
     titleLayout().margin.left(0, 0.5, easeOutCubic),
