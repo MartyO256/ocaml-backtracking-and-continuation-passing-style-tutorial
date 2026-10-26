@@ -1,12 +1,7 @@
-import { StreamLanguage } from "@codemirror/language";
-import { oCaml } from "@codemirror/legacy-modes/mode/mllike";
-import { oneDarkHighlightStyle } from "@codemirror/theme-one-dark";
 import {
-  Circle,
   Code,
   Layout,
   Line,
-  LezerHighlighter,
   makeScene2D,
 } from "@canvas-commons/2d";
 import {
@@ -22,18 +17,10 @@ import {
 } from "@canvas-commons/core";
 import { TreeNode } from "../components/tree-node";
 import { EmptyNode } from "../components/empty-node";
+import { colors } from "../theme";
+import { ocamlHighlighter } from "../vscode-highlighter";
 
-const OCamlHighlighter = new LezerHighlighter(
-  StreamLanguage.define(oCaml).parser,
-  oneDarkHighlightStyle,
-);
-
-Code.defaultHighlighter = OCamlHighlighter;
-
-const colors = {
-  line: "#7DC4E44D",
-  accent: "#4CAF50",
-};
+Code.defaultHighlighter = ocamlHighlighter;
 
 export default makeScene2D(function* (view) {
   const codeRef = createRef<Code>();
@@ -55,15 +42,13 @@ export default makeScene2D(function* (view) {
   const line30_emptyL = createRef<Line>();
   const line30_emptyR = createRef<Line>();
 
-  const targetRing = createRef<Circle>();
-
   const ocamlInitialCode =
     `let t : int tree =
   Node 
     { left = Node { left = Empty; value = 20; right = Empty } 
     ; value = 10 
     ; right = Node { left = Empty; value = 30; right = Empty } 
-    }` + "\u200B";
+    }`;
 
   const ocamlWithPredicateCode =
     `let t : int tree =
@@ -73,7 +58,7 @@ export default makeScene2D(function* (view) {
     ; right = Node { left = Empty; value = 30; right = Empty } 
     }
 
-let p : int predicate = fun v -> v >= 30` + "\u200B";
+let p : int predicate = fun v -> v >= 30`;
 
   view.add(
     <Layout
@@ -111,66 +96,49 @@ let p : int predicate = fun v -> v >= 30` + "\u200B";
         layout
       >
         <Layout ref={treeContainer} layout={false}>
-          <Circle
-            ref={targetRing}
-            width={100}
-            height={100}
-            stroke={colors.accent}
-            lineWidth={4}
-            opacity={0}
-            scale={0.8}
-            zIndex={10}
-          />
-
           <Line
             ref={line10_20Ref}
             points={[() => node10().position(), () => node20().position()]}
             stroke={colors.line}
-            lineWidth={10}
+            lineWidth={4}
             end={0}
-            lineDash={[15, 15]}
           />
 
           <Line
             ref={line10_30Ref}
             points={[() => node10().position(), () => node30().position()]}
             stroke={colors.line}
-            lineWidth={10}
+            lineWidth={4}
             end={0}
-            lineDash={[15, 15]}
           />
 
           <Line
             ref={line20_emptyL}
             points={[() => node20().position(), () => empty20L().position()]}
             stroke={colors.line}
-            lineWidth={10}
+            lineWidth={4}
             end={0}
-            lineDash={[15, 15]}
           />
           <Line
             ref={line20_emptyR}
             points={[() => node20().position(), () => empty20R().position()]}
             stroke={colors.line}
-            lineWidth={10}
+            lineWidth={4}
             end={0}
-            lineDash={[15, 15]}
           />
           <Line
             ref={line30_emptyL}
             points={[() => node30().position(), () => empty30L().position()]}
             stroke={colors.line}
-            lineWidth={10}
+            lineWidth={4}
             end={0}
-            lineDash={[15, 15]}
           />
           <Line
             ref={line30_emptyR}
             points={[() => node30().position(), () => empty30R().position()]}
             stroke={colors.line}
-            lineWidth={10}
+            lineWidth={4}
             end={0}
-            lineDash={[15, 15]}
           />
 
           <TreeNode
@@ -244,15 +212,13 @@ let p : int predicate = fun v -> v >= 30` + "\u200B";
 
   yield* beginSlide("append_predicate");
 
-  const pos30 = node30().position();
-  targetRing().position(pos30);
-
   yield* codeRef().code(ocamlWithPredicateCode, 0.6, easeInOutCubic);
   yield* waitFor(0.4);
   yield* all(
     node30().scale(1.2, 0.4, easeOutElastic),
-    targetRing().scale(1.5, 0.4, easeOutElastic),
-    targetRing().opacity(1, 0.25, easeOutCubic),
+    node30().circle().stroke(colors.success, 0.25, easeOutCubic),
+    node30().circle().fill(colors.success, 0.25, easeOutCubic),
+    node30().text().fill(colors.background, 0.25, easeOutCubic),
   );
 
   yield* beginSlide("complete");

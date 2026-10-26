@@ -10,6 +10,8 @@ import {
 
 import ocamlLogo from "./../assets/ocaml-colour-logo.svg";
 
+import { colors, fonts } from "../theme";
+
 export default makeScene2D(function* (view) {
   const titleText = createRef<Txt>();
   const logo = createRef<Img>();
@@ -29,7 +31,7 @@ export default makeScene2D(function* (view) {
         <Txt
           ref={titleText}
           fontWeight={700}
-          fill={"#F3F4F6"}
+          fill={colors.text}
           fontSize={96}
           opacity={0}
         >
@@ -39,12 +41,12 @@ export default makeScene2D(function* (view) {
         <Img ref={logo} src={ocamlLogo} height={120} opacity={0} scale={0.8} />
       </Layout>
 
-      <Rect ref={line} width={0} height={4} fill={"#EC6813"} radius={2} />
+      <Rect ref={line} width={0} height={4} fill={colors.accent} radius={2} />
 
       <Txt
         ref={url}
-        fontFamily={"monospace"}
-        fill={"#6c9aea"}
+        fontFamily={fonts.mono}
+        fill={colors.muted}
         fontSize={32}
         opacity={0}
         marginTop={-10}

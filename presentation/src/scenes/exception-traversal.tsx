@@ -12,21 +12,18 @@ import {
 } from "@canvas-commons/core";
 import { TreeNode } from "../components/tree-node";
 import { EmptyNode } from "../components/empty-node";
+import { colors, fonts } from "../theme";
 
-const colors = {
-  line: "#7DC4E44D",
-  tryText: "#E06C75",
-  withText: "#61AFEF",
-  callStackText: "#181926",
-  callStackTitle: "#ABB2BF",
-  errorText: "#E06C75",
-  successText: "#98C379",
-  labelBg: "#1e222a",
-  labelBorder: "#3E4451",
-  stackBg: "#21252B",
-  stackFrameBg: "#61AFEF",
-  stackBorder: "#3E4451",
-};
+
+const LABEL_FONT_SIZE = 32;
+const LABEL_PADDING = 8;
+const LABEL_GAP = 12;
+
+// Distance from a node's centre to the centre of a label placed beside it.
+function labelOffset(nodeHalfWidth: number, label: string) {
+  const labelWidth = label.length * LABEL_FONT_SIZE * 0.6 + 2 * LABEL_PADDING;
+  return nodeHalfWidth + LABEL_GAP + labelWidth / 2;
+}
 
 export default makeScene2D(function* (view) {
   const node10 = createRef<TreeNode>();
@@ -74,20 +71,16 @@ export default makeScene2D(function* (view) {
         direction={"column"}
         layout
         padding={16}
-        gap={16}
-        fill={colors.stackBg}
-        stroke={colors.labelBorder}
-        lineWidth={2}
-        radius={12}
+        gap={12}
         opacity={0}
         zIndex={30}
       >
         <Txt
           text="Call Stack"
-          fontSize={40}
-          fontFamily="monospace"
-          fontWeight={700}
-          fill={colors.callStackTitle}
+          fontSize={32}
+          fontFamily={fonts.sans}
+          fontWeight={500}
+          fill={colors.muted}
           marginBottom={4}
         />
 
@@ -98,10 +91,10 @@ export default makeScene2D(function* (view) {
           height={65}
           alignItems="center"
           justifyContent="center"
-          fill={colors.stackFrameBg}
-          stroke={colors.stackBorder}
+          fill={colors.surface}
+          stroke={colors.line}
           lineWidth={2}
-          radius={8}
+          radius={4}
           opacity={0}
           scale={0.8}
         >
@@ -109,9 +102,8 @@ export default makeScene2D(function* (view) {
             ref={stackText1}
             text="find 10"
             fontSize={30}
-            fontFamily="monospace"
-            fontWeight={600}
-            fill={colors.callStackText}
+            fontFamily={fonts.mono}
+            fill={colors.text}
           />
         </Rect>
 
@@ -122,10 +114,10 @@ export default makeScene2D(function* (view) {
           height={65}
           alignItems="center"
           justifyContent="center"
-          fill={colors.stackFrameBg}
-          stroke={colors.stackBorder}
+          fill={colors.surface}
+          stroke={colors.line}
           lineWidth={2}
-          radius={8}
+          radius={4}
           opacity={0}
           scale={0.8}
         >
@@ -133,9 +125,8 @@ export default makeScene2D(function* (view) {
             ref={stackText2}
             text="find 20"
             fontSize={30}
-            fontFamily="monospace"
-            fontWeight={600}
-            fill={colors.callStackText}
+            fontFamily={fonts.mono}
+            fill={colors.text}
           />
         </Rect>
 
@@ -146,10 +137,10 @@ export default makeScene2D(function* (view) {
           height={65}
           alignItems="center"
           justifyContent="center"
-          fill={colors.stackFrameBg}
-          stroke={colors.stackBorder}
+          fill={colors.surface}
+          stroke={colors.line}
           lineWidth={2}
-          radius={8}
+          radius={4}
           opacity={0}
           scale={0.8}
         >
@@ -157,9 +148,8 @@ export default makeScene2D(function* (view) {
             ref={stackText3}
             text="find Empty"
             fontSize={30}
-            fontFamily="monospace"
-            fontWeight={600}
-            fill={colors.callStackText}
+            fontFamily={fonts.mono}
+            fill={colors.text}
           />
         </Rect>
       </Rect>
@@ -177,9 +167,8 @@ export default makeScene2D(function* (view) {
             () => [node20().position().x, node20().position().y],
           ]}
           stroke={colors.line}
-          lineWidth={8}
+          lineWidth={4}
           end={0}
-          lineDash={[12, 12]}
         />
         <Line
           ref={line10_30Ref}
@@ -188,9 +177,8 @@ export default makeScene2D(function* (view) {
             () => [node30().position().x, node30().position().y],
           ]}
           stroke={colors.line}
-          lineWidth={8}
+          lineWidth={4}
           end={0}
-          lineDash={[12, 12]}
         />
 
         <Line
@@ -200,9 +188,8 @@ export default makeScene2D(function* (view) {
             () => [empty20L().position().x, empty20L().position().y],
           ]}
           stroke={colors.line}
-          lineWidth={8}
+          lineWidth={4}
           end={0}
-          lineDash={[12, 12]}
         />
         <Line
           ref={line20_emptyR}
@@ -211,9 +198,8 @@ export default makeScene2D(function* (view) {
             () => [empty20R().position().x, empty20R().position().y],
           ]}
           stroke={colors.line}
-          lineWidth={8}
+          lineWidth={4}
           end={0}
-          lineDash={[12, 12]}
         />
 
         <Line
@@ -223,9 +209,8 @@ export default makeScene2D(function* (view) {
             () => [empty30L().position().x, empty30L().position().y],
           ]}
           stroke={colors.line}
-          lineWidth={8}
+          lineWidth={4}
           end={0}
-          lineDash={[12, 12]}
         />
         <Line
           ref={line30_emptyR}
@@ -234,9 +219,8 @@ export default makeScene2D(function* (view) {
             () => [empty30R().position().x, empty30R().position().y],
           ]}
           stroke={colors.line}
-          lineWidth={8}
+          lineWidth={4}
           end={0}
-          lineDash={[12, 12]}
         />
 
         <TreeNode
@@ -251,7 +235,7 @@ export default makeScene2D(function* (view) {
         <TreeNode
           ref={node20}
           value={"20"}
-          x={-360}
+          x={-405}
           y={0}
           opacity={0}
           scale={0.7}
@@ -260,16 +244,16 @@ export default makeScene2D(function* (view) {
         <TreeNode
           ref={node30}
           value={"30"}
-          x={360}
+          x={405}
           y={0}
           opacity={0}
           scale={0.7}
         />
 
-        <EmptyNode ref={empty20L} x={-520} y={220} opacity={0} scale={0.7} />
-        <EmptyNode ref={empty20R} x={-200} y={220} opacity={0} scale={0.7} />
-        <EmptyNode ref={empty30L} x={200} y={220} opacity={0} scale={0.7} />
-        <EmptyNode ref={empty30R} x={520} y={220} opacity={0} scale={0.7} />
+        <EmptyNode ref={empty20L} x={-620} y={220} opacity={0} scale={0.7} />
+        <EmptyNode ref={empty20R} x={-190} y={220} opacity={0} scale={0.7} />
+        <EmptyNode ref={empty30L} x={190} y={220} opacity={0} scale={0.7} />
+        <EmptyNode ref={empty30R} x={620} y={220} opacity={0} scale={0.7} />
 
         <Rect
           ref={tryBox}
@@ -277,21 +261,18 @@ export default makeScene2D(function* (view) {
           direction={"row"}
           alignItems={"center"}
           justifyContent={"center"}
-          padding={[6, 14]}
-          fill={colors.labelBg}
-          stroke={colors.tryText}
-          lineWidth={2}
+          padding={[4, LABEL_PADDING]}
+          fill={colors.background}
           opacity={0}
-          radius={8}
           zIndex={20}
         >
           <Txt
             ref={tryLabel}
             text="("
-            fontSize={24}
-            fontFamily="monospace"
-            fontWeight={700}
-            fill={colors.tryText}
+            fontSize={LABEL_FONT_SIZE}
+            fontFamily={fonts.mono}
+            fontWeight={600}
+            fill={colors.accent}
           />
         </Rect>
 
@@ -301,21 +282,18 @@ export default makeScene2D(function* (view) {
           direction={"row"}
           alignItems={"center"}
           justifyContent={"center"}
-          padding={[6, 14]}
-          fill={colors.labelBg}
-          stroke={colors.withText}
-          lineWidth={2}
+          padding={[4, LABEL_PADDING]}
+          fill={colors.background}
           opacity={0}
-          radius={8}
           zIndex={20}
         >
           <Txt
             ref={withLabel}
             text=")"
-            fontSize={24}
-            fontFamily="monospace"
-            fontWeight={700}
-            fill={colors.withText}
+            fontSize={LABEL_FONT_SIZE}
+            fontFamily={fonts.mono}
+            fontWeight={600}
+            fill={colors.accent}
           />
         </Rect>
       </Layout>
@@ -329,10 +307,10 @@ export default makeScene2D(function* (view) {
       height={65}
       alignItems="center"
       justifyContent="center"
-      fill={colors.stackFrameBg}
-      stroke={colors.stackBorder}
+      fill={colors.surface}
+      stroke={colors.line}
       lineWidth={2}
-      radius={8}
+      radius={4}
       opacity={0}
       zIndex={100}
     >
@@ -340,9 +318,8 @@ export default makeScene2D(function* (view) {
         ref={replacementText}
         text="find 30"
         fontSize={30}
-        fontFamily="monospace"
-        fontWeight={600}
-        fill={colors.callStackText}
+        fontFamily={fonts.mono}
+        fill={colors.text}
       />
     </Rect>,
   );
@@ -362,14 +339,15 @@ export default makeScene2D(function* (view) {
   }
 
   function* moveTraversalTo(
-    targetNode: { position: () => { x: number; y: number } },
+    targetNode: TreeNode | EmptyNode,
     tryTextVal: string,
     withTextVal: string,
     duration = 0.4,
   ) {
     const pos = targetNode.position();
-    const tryOffset = 90 + tryTextVal.length * 7;
-    const withOffset = 90 + withTextVal.length * 7;
+    const halfWidth = targetNode instanceof EmptyNode ? 80 : 50;
+    const tryOffset = labelOffset(halfWidth, tryTextVal);
+    const withOffset = labelOffset(halfWidth, withTextVal);
 
     yield* all(
       tryLabel().text(tryTextVal, duration),
@@ -421,9 +399,9 @@ export default makeScene2D(function* (view) {
   yield* beginSlide("1_node10_start");
 
   const pos10 = node10().position();
-  tryBox().position([pos10.x - 77, pos10.y]);
+  tryBox().position([pos10.x - labelOffset(50, "("), pos10.y]);
   tryLabel().text("(");
-  withBox().position([pos10.x + 77, pos10.y]);
+  withBox().position([pos10.x + labelOffset(50, ")"), pos10.y]);
   withLabel().text(")");
 
   yield* all(
@@ -457,14 +435,14 @@ export default makeScene2D(function* (view) {
 
   yield* beginSlide("5_backtrack_node20");
 
-  const targetPos20 = stackFrame2().absolutePosition();
+  const targetPos20 = stackFrame2().position.abs();
   replacementText().text("find Empty");
-  replacementFrame().absolutePosition([targetPos20.x + 350, targetPos20.y]);
+  replacementFrame().position.abs([targetPos20.x + 350, targetPos20.y]);
 
   yield* all(
     moveTraversalTo(empty20R(), "try (", ") with"),
     replacementFrame().opacity(1, 0.5, easeOutCubic),
-    replacementFrame().absolutePosition(targetPos20, 1, easeOutCubic),
+    replacementFrame().position.abs(targetPos20, 1, easeOutCubic),
   );
 
   stackText2().text("find Empty");
@@ -485,14 +463,14 @@ export default makeScene2D(function* (view) {
 
   yield* beginSlide("7_node30_success");
 
-  const targetPos10 = stackFrame1().absolutePosition();
+  const targetPos10 = stackFrame1().position.abs();
   replacementText().text("find 30");
-  replacementFrame().absolutePosition([targetPos10.x + 350, targetPos10.y]);
+  replacementFrame().position.abs([targetPos10.x + 350, targetPos10.y]);
 
   yield* all(
     moveTraversalTo(node30(), "(", ")"),
     replacementFrame().opacity(1, 0.5, easeOutCubic),
-    replacementFrame().absolutePosition(targetPos10, 1, easeOutCubic),
+    replacementFrame().position.abs(targetPos10, 1, easeOutCubic),
   );
 
   stackText1().text("find 30");
@@ -502,6 +480,9 @@ export default makeScene2D(function* (view) {
 
   yield* all(
     node30().scale(1.2, 0.3, easeOutElastic),
+    node30().circle().stroke(colors.success, 0.3, easeOutCubic),
+    node30().circle().fill(colors.success, 0.3, easeOutCubic),
+    node30().text().fill(colors.background, 0.3, easeOutCubic),
     tryBox().opacity(0, 0.3),
     withBox().opacity(0, 0.3),
     popFrame(stackFrame1()),

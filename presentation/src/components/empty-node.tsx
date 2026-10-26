@@ -1,6 +1,8 @@
 import { Rect, Txt, Layout, Node, NodeProps } from "@canvas-commons/2d";
 import { createRef } from "@canvas-commons/core";
 
+import { colors, fonts } from "../theme";
+
 export interface EmptyNodeProps extends NodeProps {
   label?: string;
 }
@@ -17,21 +19,17 @@ export class EmptyNode extends Node {
         <Rect
           ref={this.rect}
           size={[160, 70]}
-          fill={"#a5adcb"}
-          stroke={"white"}
-          lineWidth={2}
-          radius={10}
-          shadowColor={"#0f54e040"}
-          shadowBlur={10}
-          shadowOffset={[0, 0]}
+          fill={colors.background}
+          stroke={colors.line}
+          lineWidth={3}
+          radius={6}
         />
         <Txt
           ref={this.text}
           text={props.label ?? "Empty"}
-          fill={"#181926"}
-          fontSize={40}
-          fontWeight={700}
-          fontFamily={"monospace"}
+          fill={colors.muted}
+          fontSize={36}
+          fontFamily={fonts.mono}
         />
       </Layout>,
     );

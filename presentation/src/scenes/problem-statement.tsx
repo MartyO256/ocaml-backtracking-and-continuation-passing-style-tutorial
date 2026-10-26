@@ -1,9 +1,7 @@
 import {
-  Circle,
   Layout,
   Line,
   makeScene2D,
-  Rect,
   Txt,
 } from "@canvas-commons/2d";
 import {
@@ -19,24 +17,14 @@ import {
   Direction,
 } from "@canvas-commons/core";
 import { TreeNode } from "../components/tree-node";
-
-const colors = {
-  panel: "#0c0e1a",
-  accent: "#6c9aea",
-  success: "#4CAF50",
-  failure: "#F44336",
-  text: "#F3F4F6",
-  stroke: "#6c9aea",
-  background: "#0c0e1a",
-};
+import { colors, fonts } from "../theme";
 
 export default makeScene2D(function* (view) {
-  const panelRef = createRef<Rect>();
+  const panelRef = createRef<Layout>();
   const textRef = createRef<Txt>();
   const problemHeader = createRef<Txt>();
 
   const treeContainer = createRef<Layout>();
-  const highlightRing = createRef<Circle>();
 
   const nodeA = createRef<TreeNode>();
   const nodeB = createRef<TreeNode>();
@@ -49,7 +37,6 @@ export default makeScene2D(function* (view) {
   const lineC_DRef = createRef<Line>();
   const lineC_ERef = createRef<Line>();
 
-  const evalBadge = createRef<Rect>();
   const evalText = createRef<Txt>();
 
   view.add(
@@ -72,73 +59,46 @@ export default makeScene2D(function* (view) {
         layout
       >
         <Layout x={-100} ref={treeContainer} layout={false}>
-          <Circle
-            ref={highlightRing}
-            width={100}
-            height={100}
-            stroke={"#FFFFFF"}
-            lineWidth={4}
+          <Txt
+            ref={evalText}
+            text="p a = false"
+            fontFamily={fonts.mono}
+            fontSize={32}
+            fill={colors.text}
             opacity={0}
-            scale={0.8}
-            zIndex={10}
-          />
-
-          <Rect
-            ref={evalBadge}
-            padding={[10, 20]}
-            radius={20}
-            fill={colors.background}
-            stroke={colors.stroke}
-            lineWidth={2}
-            opacity={0}
-            scale={0.5}
             zIndex={100}
-            layout
-          >
-            <Txt
-              ref={evalText}
-              text="p a = false"
-              fontFamily="monospace"
-              fontWeight={700}
-              fontSize={32}
-              fill={colors.text}
-            />
-          </Rect>
+          />
 
           <Line
             ref={lineA_BRef}
             points={[() => nodeA().position(), () => nodeB().position()]}
-            stroke={"#7DC4E44D"}
-            lineWidth={10}
+            stroke={colors.line}
+            lineWidth={4}
             end={0}
-            lineDash={[10, 10]}
           />
 
           <Line
             ref={lineA_CRef}
             points={[() => nodeA().position(), () => nodeC().position()]}
-            stroke={"#7DC4E44D"}
-            lineWidth={10}
+            stroke={colors.line}
+            lineWidth={4}
             end={0}
-            lineDash={[10, 10]}
           />
 
           <Line
             ref={lineC_DRef}
             points={[() => nodeC().position(), () => nodeD().position()]}
-            stroke={"#7DC4E44D"}
-            lineWidth={10}
+            stroke={colors.line}
+            lineWidth={4}
             end={0}
-            lineDash={[10, 10]}
           />
 
           <Line
             ref={lineC_ERef}
             points={[() => nodeC().position(), () => nodeE().position()]}
-            stroke={"#7DC4E44D"}
-            lineWidth={10}
+            stroke={colors.line}
+            lineWidth={4}
             end={0}
-            lineDash={[10, 10]}
           />
 
           <TreeNode
@@ -186,26 +146,23 @@ export default makeScene2D(function* (view) {
         </Layout>
       </Layout>
 
-      <Rect
+      <Layout
         ref={panelRef}
-        fill={colors.panel}
         padding={60}
-        radius={20}
         width={750}
         height={"100%"}
+        alignItems={"center"}
         opacity={0}
-        stroke={colors.stroke}
-        lineWidth={2}
         layout
       >
         <Layout direction={"column"} gap={40} layout>
           <Txt
             ref={problemHeader}
             text="Problem Statement"
-            fontFamily="monospace"
-            fontWeight={700}
-            fontSize={40}
-            fill={colors.accent}
+            fontFamily={fonts.sans}
+            fontWeight={500}
+            fontSize={36}
+            fill={colors.muted}
             opacity={0}
             y={10}
             marginBottom={20}
@@ -216,6 +173,7 @@ export default makeScene2D(function* (view) {
               "Implement depth-first search for a binary tree using recursion. Given a predicate and the root of a binary tree, return the first element that satisfies the predicate."
             }
             fill={colors.text}
+            fontFamily={fonts.sans}
             fontSize={52}
             lineHeight={70}
             opacity={0}
@@ -223,7 +181,7 @@ export default makeScene2D(function* (view) {
             textWrap={true}
           />
         </Layout>
-      </Rect>
+      </Layout>
     </Layout>,
   );
 
@@ -261,23 +219,22 @@ export default makeScene2D(function* (view) {
 
   function* evaluateNode(node: TreeNode, label: string, satisfies: boolean) {
     const pos = node.position();
+    const result = satisfies ? colors.success : colors.failure;
 
-    highlightRing().stroke("#FFFFFF");
-    highlightRing().position(pos);
+    // To the right of the node, where no edge of this tree runs. Monospace
+    // glyphs are 0.6em wide, so the label's centre follows from its length.
+    const evalLabel = `p ${label} = ${satisfies ? "true" : "false"}`;
+    evalText().text(evalLabel);
+    evalText().position({
+      x: pos.x + 85 + (evalLabel.length * 32 * 0.6) / 2,
+      y: pos.y,
+    });
+    evalText().fill(colors.text);
 
     yield* all(
       node.scale(1.15, 0.2, easeOutCubic),
-      highlightRing().scale(1.4, 0.3, easeOutCubic),
-      highlightRing().opacity(1, 0.2, easeOutCubic),
-    );
-
-    evalBadge().position({ x: pos.x, y: pos.y - 125 });
-    evalBadge().stroke(colors.stroke);
-    evalText().text(`p ${label} = ${satisfies ? "true" : "false"}`);
-
-    yield* all(
-      evalBadge().opacity(1, 0.2, easeOutCubic),
-      evalBadge().scale(1, 0.25, easeOutBack),
+      node.circle().stroke(colors.accent, 0.2, easeOutCubic),
+      evalText().opacity(1, 0.2, easeOutCubic),
     );
 
     yield* waitFor(0.15);
@@ -287,8 +244,8 @@ export default makeScene2D(function* (view) {
         0.04,
         all(
           node.x(pos.x - 4, 0.04, easeInOutSine),
-          highlightRing().stroke(colors.failure, 0.2, easeOutCubic),
-          evalBadge().stroke(colors.failure, 0.2, easeOutCubic),
+          node.circle().stroke(result, 0.2, easeOutCubic),
+          evalText().fill(result, 0.2, easeOutCubic),
         ),
         node.x(pos.x + 4, 0.04, easeInOutSine),
         node.x(pos.x - 2, 0.04, easeInOutSine),
@@ -299,17 +256,16 @@ export default makeScene2D(function* (view) {
 
       yield* all(
         node.scale(1.0, 0.2, easeOutCubic),
-        highlightRing().scale(0.8, 0.25, easeOutCubic),
-        highlightRing().opacity(0, 0.2, easeOutCubic),
-        evalBadge().opacity(0, 0.2, easeOutCubic),
-        evalBadge().scale(0.5, 0.2, easeOutCubic),
+        node.circle().stroke(colors.line, 0.25, easeOutCubic),
+        evalText().opacity(0, 0.2, easeOutCubic),
       );
     } else {
       yield* all(
         node.scale(1.25, 0.3, easeOutBack),
-        highlightRing().stroke(colors.success, 0.2, easeOutCubic),
-        evalBadge().stroke(colors.success, 0.2, easeOutCubic),
-        highlightRing().scale(1.6, 0.3, easeOutBack),
+        node.circle().stroke(result, 0.2, easeOutCubic),
+        node.circle().fill(result, 0.2, easeOutCubic),
+        node.text().fill(colors.background, 0.2, easeOutCubic),
+        evalText().fill(result, 0.2, easeOutCubic),
       );
     }
   }

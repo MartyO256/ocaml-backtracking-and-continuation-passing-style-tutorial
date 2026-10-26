@@ -1,4 +1,4 @@
-import { Layout, Rect, Txt, makeScene2D } from "@canvas-commons/2d";
+import { Layout, Line, Txt, makeScene2D } from "@canvas-commons/2d";
 import {
   all,
   beginSlide,
@@ -9,21 +9,12 @@ import {
   waitFor,
 } from "@canvas-commons/core";
 
-const colors = {
-  panel: "#0c0e1a",
-  accent: "#6c9aea",
-  success: "#6c9aea",
-  failure: "#ea926c",
-  text: "#F3F4F6",
-  muted: "#A7ADBB",
-  stroke: "#6c9aea",
-  background: "#0c0e1a",
-};
-
+import { colors, fonts } from "../theme";
 export default makeScene2D(function* (view) {
   const titleRef = createRef<Txt>();
-  const leftPanelRef = createRef<Rect>();
-  const rightPanelRef = createRef<Rect>();
+  const leftPanelRef = createRef<Layout>();
+  const rightPanelRef = createRef<Layout>();
+  const dividerRef = createRef<Line>();
 
   const leftTitleRef = createRef<Txt>();
   const rightTitleRef = createRef<Txt>();
@@ -59,7 +50,7 @@ export default makeScene2D(function* (view) {
       <Txt
         ref={titleRef}
         text="Two ways to implement backtracking"
-        fontFamily="monospace"
+        fontFamily={fonts.sans}
         fontWeight={700}
         fontSize={58}
         fill={colors.text}
@@ -68,12 +59,8 @@ export default makeScene2D(function* (view) {
       />
 
       <Layout direction={"row"} gap={50} width={"100%"} height={600} layout>
-        <Rect
+        <Layout
           ref={leftPanelRef}
-          fill={colors.panel}
-          stroke={colors.failure}
-          lineWidth={2}
-          radius={20}
           padding={50}
           width={800}
           height={"100%"}
@@ -85,10 +72,10 @@ export default makeScene2D(function* (view) {
             <Txt
               ref={leftTitleRef}
               text="Exception Handlers"
-              fontFamily="monospace"
+              fontFamily={fonts.sans}
               fontWeight={700}
               fontSize={42}
-              fill={colors.failure}
+              fill={colors.text}
               opacity={0}
             />
 
@@ -97,24 +84,31 @@ export default makeScene2D(function* (view) {
                 <Txt
                   ref={leftRefs[i]}
                   text={`• ${item}`}
-                  fontFamily="monospace"
-                  fontSize={30}
+                  fontFamily={fonts.sans}
+                  fontSize={32}
                   lineHeight={42}
-                  fill={colors.text}
+                  fill={colors.muted}
                   opacity={0}
                   textWrap={true}
                 />
               ))}
             </Layout>
           </Layout>
-        </Rect>
+        </Layout>
 
-        <Rect
-          ref={rightPanelRef}
-          fill={colors.panel}
-          stroke={colors.success}
+        <Line
+          ref={dividerRef}
+          points={[
+            [0, 0],
+            [0, 600],
+          ]}
+          stroke={colors.line}
           lineWidth={2}
-          radius={20}
+          opacity={0}
+        />
+
+        <Layout
+          ref={rightPanelRef}
           padding={50}
           width={800}
           height={"100%"}
@@ -126,10 +120,10 @@ export default makeScene2D(function* (view) {
             <Txt
               ref={rightTitleRef}
               text="Continuation-Passing Style"
-              fontFamily="monospace"
+              fontFamily={fonts.sans}
               fontWeight={700}
               fontSize={42}
-              fill={colors.success}
+              fill={colors.text}
               opacity={0}
             />
 
@@ -138,17 +132,17 @@ export default makeScene2D(function* (view) {
                 <Txt
                   ref={rightRefs[i]}
                   text={`• ${item}`}
-                  fontFamily="monospace"
-                  fontSize={30}
+                  fontFamily={fonts.sans}
+                  fontSize={32}
                   lineHeight={42}
-                  fill={colors.text}
+                  fill={colors.muted}
                   opacity={0}
                   textWrap={true}
                 />
               ))}
             </Layout>
           </Layout>
-        </Rect>
+        </Layout>
       </Layout>
     </Layout>,
   );
@@ -163,6 +157,7 @@ export default makeScene2D(function* (view) {
   yield* all(
     leftPanelRef().opacity(1, 0.5, easeOutCubic),
     rightPanelRef().opacity(1, 0.5, easeOutCubic),
+    dividerRef().opacity(1, 0.5, easeOutCubic),
     leftTitleRef().opacity(1, 0.4, easeOutCubic),
     rightTitleRef().opacity(1, 0.4, easeOutCubic),
   );

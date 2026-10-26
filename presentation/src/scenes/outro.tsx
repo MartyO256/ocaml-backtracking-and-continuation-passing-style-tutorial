@@ -9,6 +9,8 @@ import {
   slideTransition,
 } from "@canvas-commons/core";
 
+import { colors, fonts } from "../theme";
+
 export default makeScene2D(function* (view) {
   const container = createRef<Layout>();
   const titleText = createRef<Txt>();
@@ -35,7 +37,7 @@ export default makeScene2D(function* (view) {
         <Txt
           ref={titleText}
           fontWeight={700}
-          fill={"#F3F4F6"}
+          fill={colors.text}
           fontSize={96}
           opacity={0}
         >
@@ -43,12 +45,12 @@ export default makeScene2D(function* (view) {
         </Txt>
       </Layout>
 
-      <Rect ref={line} width={0} height={4} fill={"#EC6813"} radius={2} />
+      <Rect ref={line} width={0} height={4} fill={colors.accent} radius={2} />
 
       <Txt
         ref={subtitle}
         fontWeight={500}
-        fill={"#F3F4F6"}
+        fill={colors.text}
         fontSize={36}
         opacity={0}
         marginTop={-10}
@@ -58,8 +60,8 @@ export default makeScene2D(function* (view) {
 
       <Txt
         ref={url}
-        fontFamily={"monospace"}
-        fill={"#6c9aea"}
+        fontFamily={fonts.mono}
+        fill={colors.muted}
         fontSize={28}
         opacity={0}
         marginTop={-10}

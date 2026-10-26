@@ -1,7 +1,4 @@
-import { StreamLanguage } from "@codemirror/language";
-import { oCaml } from "@codemirror/legacy-modes/mode/mllike";
-import { oneDarkHighlightStyle } from "@codemirror/theme-one-dark";
-import { Code, LezerHighlighter, makeScene2D } from "@canvas-commons/2d";
+import { Code, makeScene2D } from "@canvas-commons/2d";
 import {
   beginSlide,
   createRef,
@@ -62,13 +59,9 @@ import step50 from "./../cps-evaluation/step50.ml?raw";
 import step51 from "./../cps-evaluation/step51.ml?raw";
 import step52 from "./../cps-evaluation/step52.ml?raw";
 import step53 from "./../cps-evaluation/step53.ml?raw";
+import { ocamlHighlighter } from "../vscode-highlighter";
 
-const OCamlHighlighter = new LezerHighlighter(
-  StreamLanguage.define(oCaml).parser,
-  oneDarkHighlightStyle,
-);
-
-Code.defaultHighlighter = OCamlHighlighter;
+Code.defaultHighlighter = ocamlHighlighter;
 
 const CODE_STEPS = [
   step01,
@@ -124,7 +117,7 @@ const CODE_STEPS = [
   step51,
   step52,
   step53,
-].map((snippet) => snippet.trim() + "\u200B");
+].map((snippet) => snippet.trim());
 
 export default makeScene2D(function* (view) {
   const code = createRef<Code>();
@@ -134,7 +127,7 @@ export default makeScene2D(function* (view) {
       width={1920}
       fontSize={40}
       ref={code}
-      highlighter={OCamlHighlighter}
+      highlighter={ocamlHighlighter}
       code={CODE_STEPS[0]}
     />,
   );

@@ -1,11 +1,14 @@
-import { Circle, Rect, Txt, Layout, Node, NodeProps } from "@canvas-commons/2d";
+import { Circle, Txt, Node, NodeProps } from "@canvas-commons/2d";
 import { createRef } from "@canvas-commons/core";
+
+import { colors, fonts } from "../theme";
 
 export interface TreeNodeProps extends NodeProps {
   value: string;
 }
 
 export class TreeNode extends Node {
+  public readonly circle = createRef<Circle>();
   public readonly text = createRef<Txt>();
 
   public constructor(props: TreeNodeProps) {
@@ -13,22 +16,21 @@ export class TreeNode extends Node {
 
     this.add(
       <Circle
+        ref={this.circle}
         size={[100, 100]}
-        fill={"#09c2fb"}
-        stroke={"white"}
-        lineWidth={0}
-        shadowColor={"#0f54e080"}
-        shadowBlur={20}
-        shadowOffset={[0, 0]}
+        fill={colors.surface}
+        stroke={colors.text}
+        lineWidth={3}
         justifyContent={"center"}
         alignItems={"center"}
       >
         <Txt
+          ref={this.text}
           text={props.value}
-          fill="#181926"
-          fontSize={40}
-          fontWeight={700}
-          fontFamily="monospace"
+          fill={colors.text}
+          fontSize={38}
+          fontWeight={600}
+          fontFamily={fonts.mono}
         />
       </Circle>,
     );

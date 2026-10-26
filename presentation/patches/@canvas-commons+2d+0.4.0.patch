@@ -1,0 +1,104 @@
+diff --git a/node_modules/@canvas-commons/2d/lib/index.js b/node_modules/@canvas-commons/2d/lib/index.js
+index 642a693..6b65dc5 100644
+--- a/node_modules/@canvas-commons/2d/lib/index.js
++++ b/node_modules/@canvas-commons/2d/lib/index.js
+@@ -737,6 +737,71 @@ function printDiff(diff) {
+ //#endregion
+ //#region src/lib/code/CodeDiffer.ts
+ /**
++* Weighted longest-common-subsequence diff over tokens.
++*
++* Patience diff only anchors on tokens that occur once, and brackets never
++* do, so it tends to delete a bracket and re-insert it nearby, which makes it
++* blink during the transition. A full LCS keeps every bracket it can.
++* Whitespace matches are worth less than code matches so that the alignment
++* follows the code rather than the indentation. Falls back to patience diff
++* for inputs too large for the quadratic table.
++*/
++const MAX_LCS_CELLS = 4e6;
++function lcsTokenWeight(token) {
++	return token.trim() === "" ? 1 : 4;
++}
++function tokenDiff(aTokens, bTokens) {
++	let start = 0;
++	while (start < aTokens.length && start < bTokens.length && aTokens[start] === bTokens[start]) start++;
++	let aEnd = aTokens.length;
++	let bEnd = bTokens.length;
++	while (aEnd > start && bEnd > start && aTokens[aEnd - 1] === bTokens[bEnd - 1]) {
++		aEnd--;
++		bEnd--;
++	}
++	const n = aEnd - start;
++	const m = bEnd - start;
++	if ((n + 1) * (m + 1) > MAX_LCS_CELLS) return patienceDiff(aTokens, bTokens);
++	const lines = [];
++	const keep = (aIndex, bIndex) => lines.push({
++		line: aIndex >= 0 ? aTokens[aIndex] : bTokens[bIndex],
++		aIndex,
++		bIndex
++	});
++	for (let i = 0; i < start; i++) keep(i, i);
++	const w = m + 1;
++	const score = new Float64Array((n + 1) * w);
++	for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) {
++		let best = Math.max(score[(i + 1) * w + j], score[i * w + j + 1]);
++		const a = aTokens[start + i];
++		if (a === bTokens[start + j]) best = Math.max(best, score[(i + 1) * w + j + 1] + lcsTokenWeight(a));
++		score[i * w + j] = best;
++	}
++	let deleted = [];
++	let inserted = [];
++	const flush = () => {
++		for (const i of deleted) keep(i, -1);
++		for (const j of inserted) keep(-1, j);
++		deleted = [];
++		inserted = [];
++	};
++	let i = 0;
++	let j = 0;
++	while (i < n && j < m) {
++		const a = aTokens[start + i];
++		if (a === bTokens[start + j] && score[i * w + j] === score[(i + 1) * w + j + 1] + lcsTokenWeight(a)) {
++			flush();
++			keep(start + i++, start + j++);
++		} else if (score[(i + 1) * w + j] >= score[i * w + j + 1]) deleted.push(start + i++);
++		else inserted.push(start + j++);
++	}
++	while (i < n) deleted.push(start + i++);
++	while (j < m) inserted.push(start + j++);
++	flush();
++	for (let k = 0; k < aTokens.length - aEnd; k++) keep(aEnd + k, bEnd + k);
++	return { lines };
++}
++/**
+ * Default diffing function utilizing {@link code.patienceDiff}.
+ *
+ * @param from - The original code scope.
+@@ -746,7 +811,7 @@ function printDiff(diff) {
+ function defaultDiffer(from, to, tokenize) {
+ 	const fromString = resolveScope(from, false);
+ 	const toString = resolveScope(to, true);
+-	const diff = patienceDiff(tokenize(fromString), tokenize(toString));
++	const diff = tokenDiff(tokenize(fromString), tokenize(toString));
+ 	const fragments = [];
+ 	let before = "";
+ 	let after = "";
+@@ -21368,7 +21433,17 @@ var LezerHighlighter = class LezerHighlighter {
+ 				current = cursor.to;
+ 			}
+ 		while (cursor.next());
+-		return tokens;
++		// Keep any text after the last syntax node (it used to be dropped).
++		if (current < code.length) tokens.push(code.slice(current));
++		// Stream parsers merge adjacent tokens of the same style, so "})" or
++		// "()" arrive as one token. Split bracket runs so each bracket can be
++		// matched on its own when diffing.
++		const split = [];
++		for (const token of tokens) {
++			if (token.length > 1 && /^[()[\]{}]+$/.test(token)) split.push(...token);
++			else split.push(token);
++		}
++		return split;
+ 	}
+ 	getNodeId(node) {
+ 		return `${node.from}:${node.to}`;

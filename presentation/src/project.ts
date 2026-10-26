@@ -7,6 +7,7 @@ import exampleTree from "./scenes/example-tree?scene";
 import exceptionEvaluation from "./scenes/exception-evaluation?scene";
 import exceptionTraversal from "./scenes/exception-traversal?scene";
 import cpsEvaluation from "./scenes/cps-evaluation?scene";
+import cpsTraversal from "./scenes/cps-traversal?scene";
 import liveCoding from "./scenes/live-coding?scene";
 import conclusion from "./scenes/conclusion?scene";
 import outro from "./scenes/outro?scene";
@@ -26,6 +27,7 @@ export default makeProject({
     exceptionTraversal,
     liveCoding,
     cpsEvaluation,
+    cpsTraversal,
     conclusion,
     outro,
   ],

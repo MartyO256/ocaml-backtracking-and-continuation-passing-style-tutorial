@@ -1,12 +1,8 @@
-import { StreamLanguage } from "@codemirror/language";
-import { oCaml } from "@codemirror/legacy-modes/mode/mllike";
-import { oneDarkHighlightStyle } from "@codemirror/theme-one-dark";
 import {
   Circle,
   Code,
   Img,
   Layout,
-  LezerHighlighter,
   Line,
   makeScene2D,
   Rect,
@@ -20,13 +16,10 @@ import {
 } from "@canvas-commons/core";
 
 import ocamlLogo from "./../assets/ocaml-colour-logo.svg";
+import { colors as theme, fonts } from "../theme";
+import { ocamlHighlighter } from "../vscode-highlighter";
 
-const OCamlHighlighter = new LezerHighlighter(
-  StreamLanguage.define(oCaml).parser,
-  oneDarkHighlightStyle,
-);
-
-Code.defaultHighlighter = OCamlHighlighter;
+Code.defaultHighlighter = ocamlHighlighter;
 
 const codeSnippet = `type 'a tree =
   | Node of
@@ -73,19 +66,18 @@ let p : int predicate = fun v -> v >= 30
 let _ = find_cps p t (fun v -> v) (fun () -> -1)`;
 
 const colors = {
-  bg: "rgb(3 3 3)",
-  leftPanelBg: "#0a0f1d",
-  textBright: "#F3F4F6",
-  accentBlue: "#6c9aea",
-  ocamlOrange: "#EC6813",
-  treeLineDefault: "#2A304E",
-  treeLinePath: "#EC6813",
-  treeNodeBg: "#121526",
-  treeNodeBorder: "#2A304E",
-  dfsPathNode: "#EC6813",
-  targetSuccess: "#4CAF50",
+  bg: theme.background,
+  leftPanelBg: theme.surface,
+  textBright: theme.text,
+  subtitle: theme.muted,
+  ocamlOrange: theme.accent,
+  treeLineDefault: theme.line,
+  treeLinePath: theme.accent,
+  treeNodeBg: theme.surface,
+  treeNodeBorder: theme.line,
+  dfsPathNode: theme.accent,
+  targetSuccess: theme.success,
 };
-
 export default makeScene2D(function* (view) {
   const container = createRef<Rect>();
 
@@ -111,7 +103,6 @@ export default makeScene2D(function* (view) {
           ]}
           stroke={colors.treeLineDefault}
           lineWidth={8}
-          lineDash={[16, 12]}
         />
         <Line
           points={[
@@ -120,7 +111,6 @@ export default makeScene2D(function* (view) {
           ]}
           stroke={colors.treeLineDefault}
           lineWidth={6}
-          lineDash={[12, 10]}
         />
         <Line
           points={[
@@ -129,7 +119,6 @@ export default makeScene2D(function* (view) {
           ]}
           stroke={colors.treeLineDefault}
           lineWidth={6}
-          lineDash={[12, 10]}
         />
         <Line
           points={[
@@ -138,7 +127,6 @@ export default makeScene2D(function* (view) {
           ]}
           stroke={colors.treeLineDefault}
           lineWidth={6}
-          lineDash={[12, 10]}
         />
 
         <Line
@@ -203,8 +191,6 @@ export default makeScene2D(function* (view) {
           fill={colors.treeNodeBg}
           stroke={colors.dfsPathNode}
           lineWidth={8}
-          shadowColor={colors.dfsPathNode}
-          shadowBlur={15}
         />
         <Circle
           x={260}
@@ -214,8 +200,6 @@ export default makeScene2D(function* (view) {
           fill={colors.treeNodeBg}
           stroke={colors.dfsPathNode}
           lineWidth={8}
-          shadowColor={colors.dfsPathNode}
-          shadowBlur={15}
         />
         <Circle
           x={120}
@@ -225,8 +209,6 @@ export default makeScene2D(function* (view) {
           fill={colors.treeNodeBg}
           stroke={colors.targetSuccess}
           lineWidth={10}
-          shadowColor={colors.targetSuccess}
-          shadowBlur={35}
         />
       </Layout>
 
@@ -242,7 +224,7 @@ export default makeScene2D(function* (view) {
       >
         <Code
           code={codeSnippet}
-          highlighter={OCamlHighlighter}
+          highlighter={ocamlHighlighter}
           fontSize={19}
           fontFamily="monospace"
         />
@@ -262,7 +244,7 @@ export default makeScene2D(function* (view) {
             <Txt
               text="Backtracking in"
               fontSize={135}
-              fontFamily="sans-serif"
+              fontFamily={fonts.sans}
               fontWeight={900}
               fill={colors.textBright}
             />
@@ -275,9 +257,9 @@ export default makeScene2D(function* (view) {
         <Txt
           text="Exceptions vs. Continuation-Passing Style"
           fontSize={48}
-          fontFamily="monospace"
-          fontWeight={700}
-          fill={colors.accentBlue}
+          fontFamily={fonts.sans}
+          fontWeight={500}
+          fill={colors.subtitle}
           textAlign={"center"}
         />
       </Layout>
