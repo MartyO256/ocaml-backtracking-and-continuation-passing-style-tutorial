@@ -11,8 +11,6 @@
   "dependencies": {
     "@canvas-commons/2d": "^0.4.0",
     "@canvas-commons/core": "^0.4.0",
-    "@codemirror/legacy-modes": "^6.5.4",
-    "@codemirror/theme-one-dark": "^6.1.3",
     "shiki": "4.4.3"
   },
   "devDependencies": {
