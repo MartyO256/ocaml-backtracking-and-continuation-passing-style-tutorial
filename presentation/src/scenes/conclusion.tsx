@@ -33,8 +33,33 @@ export default makeScene2D(function* (view) {
     "The recursive call on the right subtree is explicitly passed in the failure continuation",
   ];
 
-  const leftRefs = leftItems.map(() => createRef<Txt>());
-  const rightRefs = rightItems.map(() => createRef<Txt>());
+  const leftRefs = leftItems.map(() => createRef<Layout>());
+  const rightRefs = rightItems.map(() => createRef<Layout>());
+
+  // A bullet point with a hanging indent: wrapped lines line up with the
+  // first line of text, not with the bullet.
+  const bullet = (ref: ReturnType<typeof createRef<Layout>>, item: string) => (
+    <Layout ref={ref} direction={"row"} width={"100%"} opacity={0} layout>
+      <Txt
+        text="•"
+        width={32}
+        fontFamily={fonts.sans}
+        fontSize={32}
+        lineHeight={42}
+        fill={colors.muted}
+      />
+      <Txt
+        text={item}
+        grow={1}
+        basis={0}
+        fontFamily={fonts.sans}
+        fontSize={32}
+        lineHeight={42}
+        fill={colors.muted}
+        textWrap={true}
+      />
+    </Layout>
+  );
 
   view.add(
     <Layout
@@ -68,7 +93,7 @@ export default makeScene2D(function* (view) {
           x={-40}
           layout
         >
-          <Layout direction={"column"} gap={35} layout>
+          <Layout direction={"column"} gap={35} width={"100%"} layout>
             <Txt
               ref={leftTitleRef}
               text="Exception Handlers"
@@ -79,19 +104,8 @@ export default makeScene2D(function* (view) {
               opacity={0}
             />
 
-            <Layout direction={"column"} gap={28} layout>
-              {leftItems.map((item, i) => (
-                <Txt
-                  ref={leftRefs[i]}
-                  text={`• ${item}`}
-                  fontFamily={fonts.sans}
-                  fontSize={32}
-                  lineHeight={42}
-                  fill={colors.muted}
-                  opacity={0}
-                  textWrap={true}
-                />
-              ))}
+            <Layout direction={"column"} gap={28} width={"100%"} layout>
+              {leftItems.map((item, i) => bullet(leftRefs[i], item))}
             </Layout>
           </Layout>
         </Layout>
@@ -116,7 +130,7 @@ export default makeScene2D(function* (view) {
           x={40}
           layout
         >
-          <Layout direction={"column"} gap={35} layout>
+          <Layout direction={"column"} gap={35} width={"100%"} layout>
             <Txt
               ref={rightTitleRef}
               text="Continuation-Passing Style"
@@ -127,19 +141,8 @@ export default makeScene2D(function* (view) {
               opacity={0}
             />
 
-            <Layout direction={"column"} gap={28} layout>
-              {rightItems.map((item, i) => (
-                <Txt
-                  ref={rightRefs[i]}
-                  text={`• ${item}`}
-                  fontFamily={fonts.sans}
-                  fontSize={32}
-                  lineHeight={42}
-                  fill={colors.muted}
-                  opacity={0}
-                  textWrap={true}
-                />
-              ))}
+            <Layout direction={"column"} gap={28} width={"100%"} layout>
+              {rightItems.map((item, i) => bullet(rightRefs[i], item))}
             </Layout>
           </Layout>
         </Layout>
