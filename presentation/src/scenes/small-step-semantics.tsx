@@ -75,7 +75,7 @@ export default makeScene2D(function* (view) {
           <Latex
             ref={letRule2}
             tex={[
-              "\\text{\\textbf{let }} x = v \\text{\\textbf{ in }} e_2 \\longrightarrow e_2 [v / x]",
+              "\\frac{}{\\text{\\textbf{let }} x = v \\text{\\textbf{ in }} e_2 \\longrightarrow e_2 [v / x]}",
             ]}
             fill={colors.text}
             fontSize={54}
@@ -139,7 +139,7 @@ export default makeScene2D(function* (view) {
           <Latex
             ref={appRule3}
             tex={[
-              "(\\text{\\textbf{fun }} x \\rightarrow e) \\ v \\longrightarrow e [v / x]",
+              "\\frac{}{(\\text{\\textbf{fun }} x \\rightarrow e) \\ v \\longrightarrow e [v / x]}",
             ]}
             fill={colors.text}
             fontSize={54}
@@ -192,7 +192,7 @@ export default makeScene2D(function* (view) {
             <Latex
               ref={ifRule2}
               tex={[
-                "\\text{\\textbf{if true then }} e_2 \\text{\\textbf{ else }} e_3 \\longrightarrow e_2",
+                "\\frac{}{\\text{\\textbf{if true then }} e_2 \\text{\\textbf{ else }} e_3 \\longrightarrow e_2}",
               ]}
               fill={colors.text}
               fontSize={54}
@@ -209,7 +209,7 @@ export default makeScene2D(function* (view) {
             <Latex
               ref={ifRule3}
               tex={[
-                "\\text{\\textbf{if false then }} e_2 \\text{\\textbf{ else }} e_3 \\longrightarrow e_3",
+                "\\frac{}{\\text{\\textbf{if false then }} e_2 \\text{\\textbf{ else }} e_3 \\longrightarrow e_3}",
               ]}
               fill={colors.text}
               fontSize={54}
@@ -257,7 +257,7 @@ export default makeScene2D(function* (view) {
           <Latex
             ref={matchRule2}
             tex={[
-              "\\text{\\textbf{match }} \\text{Node} \\{ \\text{left} = v_l; \\text{value} = v; \\text{right} = v_r \\} \\text{\\textbf{ with }} \\text{Node} \\{ \\text{left}; \\text{value}; \\text{right} \\} \\rightarrow e_1 \\mid \\text{Empty} \\rightarrow e_2 \\longrightarrow \\ e_1 [v_l / \\text{left}, v / \\text{value}, v_r / \\text{right}]",
+              "\\frac{}{\\text{\\textbf{match }} \\text{Node} \\{ \\text{left} = v_l; \\text{value} = v; \\text{right} = v_r \\} \\text{\\textbf{ with }} \\text{Node} \\{ \\text{left}; \\text{value}; \\text{right} \\} \\rightarrow e_1 \\mid \\text{Empty} \\rightarrow e_2 \\longrightarrow \\ e_1 [v_l / \\text{left}, v / \\text{value}, v_r / \\text{right}]}",
             ]}
             fill={colors.text}
             fontSize={32}
@@ -274,7 +274,7 @@ export default makeScene2D(function* (view) {
           <Latex
             ref={matchRule3}
             tex={[
-              "\\text{\\textbf{match }} \\text{Empty} \\text{\\textbf{ with }} \\text{Node} \\{ \\text{left}; \\text{value}; \\text{right} \\} \\rightarrow e_1 \\mid \\text{Empty} \\rightarrow e_2 \\longrightarrow e_2",
+              "\\frac{}{\\text{\\textbf{match }} \\text{Empty} \\text{\\textbf{ with }} \\text{Node} \\{ \\text{left}; \\text{value}; \\text{right} \\} \\rightarrow e_1 \\mid \\text{Empty} \\rightarrow e_2 \\longrightarrow e_2}",
             ]}
             fill={colors.text}
             fontSize={30}
@@ -321,7 +321,7 @@ export default makeScene2D(function* (view) {
           <Latex
             ref={tryRule2}
             tex={[
-              "\\text{\\textbf{try }} v \\text{\\textbf{ with }} \\text{Not\\_found} \\rightarrow h \\longrightarrow v",
+              "\\frac{}{\\text{\\textbf{try }} v \\text{\\textbf{ with }} \\text{Not\\_found} \\rightarrow h \\longrightarrow v}",
             ]}
             fill={colors.text}
             fontSize={54}
@@ -338,7 +338,7 @@ export default makeScene2D(function* (view) {
           <Latex
             ref={tryRule3}
             tex={[
-              "\\text{\\textbf{try raise }}\\text{Not\\_found} \\text{\\textbf{ with }} \\text{Not\\_found} \\rightarrow h \\longrightarrow h",
+              "\\frac{}{\\text{\\textbf{try raise }}\\text{Not\\_found} \\text{\\textbf{ with }} \\text{Not\\_found} \\rightarrow h \\longrightarrow h}",
             ]}
             fill={colors.text}
             fontSize={54}
