@@ -256,10 +256,10 @@ export default makeScene2D(function* (view) {
 
         <Txt
           text="Exceptions vs. Continuation-Passing Style"
-          fontSize={48}
+          fontSize={60}
           fontFamily={fonts.sans}
           fontWeight={500}
-          fill={colors.subtitle}
+          fill={colors.textBright}
           textAlign={"center"}
         />
       </Layout>
